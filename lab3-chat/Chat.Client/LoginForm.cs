@@ -1,6 +1,5 @@
 namespace Chat.Client;
 
-/// <summary>Окно входа: сервер, порт, ник.</summary>
 public class LoginForm : Form
 {
     private readonly TextBox _host = new() { Text = "127.0.0.1" };
@@ -51,7 +50,7 @@ public class LoginForm : Form
             return;
         }
 
-        _login.Enabled = false;                 // окно не замирает: ждём через await
+        _login.Enabled = false;
         _error.ForeColor = Color.Gray;
         _error.Text = "Подключение...";
 

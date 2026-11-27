@@ -2,7 +2,6 @@ using Chat.Common;
 
 namespace Chat.Server;
 
-/// <summary>Хранение истории в файле (одна строка JSON = одно сообщение).</summary>
 public class HistoryStore
 {
     private readonly string _path;
@@ -15,7 +14,7 @@ public class HistoryStore
         lock (_lock)
         {
             try { File.AppendAllText(_path, message.ToJson() + "\n"); }
-            catch (IOException) { /* история не критична, сервер продолжает работать */ }
+            catch (IOException) { }
         }
     }
 

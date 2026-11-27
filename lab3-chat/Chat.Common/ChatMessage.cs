@@ -2,10 +2,6 @@ using System.Text.Json;
 
 namespace Chat.Common;
 
-/// <summary>
-/// Одно сообщение протокола. Отвечает только за данные и преобразование в JSON и обратно.
-/// Type: login, login_ok, login_error, text, private, join, leave, users, error.
-/// </summary>
 public record ChatMessage(
     string Type,
     string Nick = "",

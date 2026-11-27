@@ -4,14 +4,13 @@ using Chat.Common;
 
 namespace Chat.Server;
 
-/// <summary>Приём подключений, список клиентов, рассылка.</summary>
 public class ChatServer
 {
     private const int HistorySize = 20;
 
     private readonly int _port;
     private readonly List<ClientHandler> _clients = new();
-    private readonly object _lock = new();   // защищает _clients
+    private readonly object _lock = new();
     private readonly HistoryStore _history = new("history.jsonl");
 
     public ChatServer(int port) => _port = port;
@@ -28,7 +27,6 @@ public class ChatServer
         }
     }
 
-    /// <summary>Регистрирует клиента. false, если ник занят.</summary>
     public bool TryRegister(ClientHandler handler, string nick)
     {
         lock (_lock)
@@ -58,7 +56,7 @@ public class ChatServer
     {
         bool removed;
         lock (_lock) removed = _clients.Remove(h);
-        if (!removed) return;                       // не успел войти
+        if (!removed) return;
         Console.WriteLine($"- {h.Nick}");
         Broadcast(new ChatMessage("leave", h.Nick, Time: DateTime.UtcNow));
         BroadcastUsers();
@@ -84,7 +82,7 @@ public class ChatServer
         }
         var msg = new ChatMessage("private", from.Nick, text, target.Nick, DateTime.UtcNow);
         target.Send(msg);
-        from.Send(msg);   // отправитель видит своё сообщение; больше никто не получает
+        from.Send(msg);
     }
 
     private void BroadcastUsers()
@@ -97,7 +95,7 @@ public class ChatServer
     private void Broadcast(ChatMessage message)
     {
         ClientHandler[] snapshot;
-        lock (_lock) snapshot = _clients.ToArray();   // отправляем вне блокировки
+        lock (_lock) snapshot = _clients.ToArray();
         foreach (var c in snapshot) c.Send(message);
     }
 }

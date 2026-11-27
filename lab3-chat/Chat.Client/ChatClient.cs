@@ -4,11 +4,6 @@ using Chat.Common;
 
 namespace Chat.Client;
 
-/// <summary>
-/// Сетевой клиент: подключение, отправка, чтение в фоне.
-/// Про окна ничего не знает — входящее отдаёт событием (паттерн Наблюдатель).
-/// События вызываются из потока чтения!
-/// </summary>
 public class ChatClient
 {
     private static readonly Encoding Utf8 = new UTF8Encoding(false);
@@ -24,7 +19,6 @@ public class ChatClient
 
     public string Nick { get; private set; } = "";
 
-    /// <summary>Подключается и входит. Возвращает null при успехе или текст ошибки.</summary>
     public async Task<string?> ConnectAsync(string host, int port, string nick)
     {
         try
@@ -56,7 +50,6 @@ public class ChatClient
         }
     }
 
-    /// <summary>Запускает фоновое чтение. Вызывать после подписки на события.</summary>
     public void StartReading() => new Thread(ReadLoop) { IsBackground = true }.Start();
 
     public bool Send(ChatMessage message)

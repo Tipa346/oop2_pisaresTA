@@ -2,7 +2,6 @@ using Chat.Common;
 
 namespace Chat.Client;
 
-/// <summary>Главное окно чата: лента, список онлайн, ввод.</summary>
 public class ChatForm : Form
 {
     private readonly ChatClient _client;
@@ -45,7 +44,7 @@ public class ChatForm : Form
         _send.SetBounds(500, 393, 190, 28);
         _send.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
         _send.Click += (_, _) => SendCurrent();
-        AcceptButton = _send;                    // Enter = отправить
+        AcceptButton = _send;        
 
         _private.Location = new Point(10, 428);
         _private.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -66,7 +65,6 @@ public class ChatForm : Form
         };
     }
 
-    // ---------- вызываются из потока сети → переходим в поток окна ----------
 
     private void OnMessage(ChatMessage m) => RunOnUi(() => Handle(m));
 
@@ -84,7 +82,6 @@ public class ChatForm : Form
         catch (Exception ex) when (ex is InvalidOperationException or ObjectDisposedException) { }
     }
 
-    // ---------- работа с окном (только поток окна) ----------
 
     private void Handle(ChatMessage m)
     {

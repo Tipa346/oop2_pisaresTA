@@ -1,0 +1,13 @@
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\bin\Debug\net8.0\Chat.Common.deps.json
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\bin\Debug\net8.0\Chat.Common.dll
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\bin\Debug\net8.0\Chat.Common.pdb
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\Chat.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\Chat.Common.AssemblyInfoInputs.cache
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\Chat.Common.AssemblyInfo.cs
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\Chat.Common.csproj.CoreCompileInputs.cache
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\Chat.Common.sourcelink.json
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\Chat.Common.dll
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\refint\Chat.Common.dll
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\Chat.Common.pdb
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\ref\Chat.Common.dll
+C:\Users\user\oop2_pisaresTA\lab3-chat\Chat.Common\obj\Debug\net8.0\Chat.Com.DC7DBBA8.Up2Date

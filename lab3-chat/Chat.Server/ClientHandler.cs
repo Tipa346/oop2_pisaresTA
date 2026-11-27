@@ -4,7 +4,6 @@ using Chat.Common;
 
 namespace Chat.Server;
 
-/// <summary>Одно подключение на сервере: читает строки клиента в своём потоке.</summary>
 public class ClientHandler
 {
     private const int MaxTextLength = 2000;
@@ -76,7 +75,6 @@ public class ClientHandler
         }
         catch (Exception ex) when (ex is IOException or ObjectDisposedException or SocketException)
         {
-            // клиент оборвал соединение — это нормальная ситуация
         }
         finally
         {
